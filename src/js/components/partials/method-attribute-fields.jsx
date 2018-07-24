@@ -42,39 +42,17 @@ export class MethodAttributeFields extends Component {
      */
     componentDidMount() {
         // fetching the seminar types including their goals
-        fetch('http://localhost:1234/api/seminars/types')
+        fetch('http://localhost:8081/api/seminars/types')
             .then(results => {
                 return results.json();
             }).then(data => {
-                let i = 0;
-                let seminarTypes = data.map((type) => {
-                    let options = (
-                        <Option key={i} value={type.id}>{type.name}</Option>
-                    );
-                    i++;
-                    return options;
-                });
-                
-                console.log(seminarTypes);
-                
-                // mapping the seminar goals to the seminar-type id so when the seminar type is selected
-                // only those goals can be selected which are availabel for the seminar type.
-                let seminarGoals = data.map((type) => {
-                    return type.seminar_goals.map((goal) => {
-                        return (
-                            <Option key={goal.id} value={goal.id}>{goal.name}</Option>
-                        );
-                    });
-                });
-                
-                this.setState({
-                    seminarTypes: seminarTypes,
-                    seminarGoals: seminarGoals
-                });
+                const seminarTypeOptions = data.map((type) => <Option key={type.id} value={type.id}>{type.name}</Option>);
+                this.setState({seminarTypes: data});
+                this.setState({seminarTypeOptions: seminarTypeOptions});
             });
         
         // fetching the method types
-        fetch('http://localhost:1234/api/methods/types')
+        fetch('http://localhost:8082/api/methods/types')
             .then(results => {
                 return results.json();
             }).then(data => {
@@ -87,7 +65,7 @@ export class MethodAttributeFields extends Component {
             });
         
         // fetching the method levels
-        fetch('http://localhost:1234/api/methods/levels')
+        fetch('http://localhost:8082/api/methods/levels')
             .then(results => {
                 return results.json();
             }).then(data => {
@@ -152,11 +130,14 @@ export class MethodAttributeFields extends Component {
                         <FormItem label="Seminar">
                             {getFieldDecorator('seminarTyp')(
                                 <Select
+                                    showSearch
+                                    optionFilterProp="children"
+                                    filterOption={(input, option) => option.props.children.toLowerCase().indexOf(input.toLowerCase()) >= 0}
                                     placeholder="Seminar auswählen..."
                                     notFoundContent="Es existieren keine Seminare"
                                     onSelect={this.onSelectSeminarType}
                                     onDeselect={this.onDeselectSeminarType} >
-                                    {this.state.seminarTypes}
+                                    {this.state.seminarTypeOptions}
                                 </Select>
                             )}
                         </FormItem>
