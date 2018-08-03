@@ -85,6 +85,16 @@ export class MethodAttributeFields extends Component {
      * @param {ReactElement} option
      */
     onSelectSeminarType(value, option) {
+        const selectedSeminarType = this.state.seminarTypes.find((type) => type.id === value);
+        const seminarGoals = selectedSeminarType.goals;
+
+        // console.log('Selected Seminar', selectedSeminarType);
+        // console.log('VBT Goals', seminarGoals);
+
+        this.setState({semiarGoals: seminarGoals});
+
+
+        
         this.setState({
             selectedSeminar: option.key,
             seminarGoalsDisabled: false,
