@@ -1,6 +1,7 @@
 const path = require("path");
 const fs = require('fs');
 const HtmlWebPackPlugin = require("html-webpack-plugin");
+const CleanWebpackPlugin = require('clean-webpack-plugin');
 const lessToJs = require('less-vars-to-js');
 const themeVariables = lessToJs(fs.readFileSync(path.join(__dirname, './src/less/ant-theme-vars.less'), 'utf8'));
 
@@ -8,19 +9,8 @@ module.exports = {
     entry: ["./src/js/app.jsx"],
     output: {
         path: path.resolve(__dirname, "dist"),
-        filename: "js/[name].js",
+        filename: "js/[name].bundle.js",
         publicPath: '/'
-    },
-    devServer: {
-        https: false,
-        historyApiFallback: true,
-        contentBase: "./dist",
-        headers: {
-            "X-Frame-Options": "*",
-            "Access-Control-Allow-Origin": "*",
-            "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, PATCH, OPTIONS",
-            "Access-Control-Allow-Headers": "X-Requested-With, content-type, Authorization"
-        }
     },
     module: {
         rules: [
@@ -56,7 +46,8 @@ module.exports = {
                   {loader: "less-loader",
                     options: {
                       modifyVars: themeVariables,
-                      root: path.resolve(__dirname, './')
+                      root: path.resolve(__dirname, './'),
+                      javascriptEnabled: true
                     }
                   }
                 ]
@@ -64,10 +55,18 @@ module.exports = {
         ]
     },
     plugins: [
+        new CleanWebpackPlugin(['dist']),
         new HtmlWebPackPlugin({
+            title: "Methodendatenbank",
             template: "./src/index.html",
             filename: "./index.html",
-            favicon: 'src/images/icons/favicon.ico'
+            favicon: 'src/images/icons/favicon.ico',
+            minify: {
+                collapseWhitespace: true,
+                collapseInlineTagWhitespace: true,
+                removeComments: true,
+                removeRedundantAttributes: true
+            }
         })
     ],
     resolve: {
