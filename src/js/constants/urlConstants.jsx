@@ -35,7 +35,8 @@ export const urlConstants = {
 
     /* URLs for methoden service */
     methoden: {
-        apiURL: 'http://localhost:8082',
+        //apiURL: 'http://localhost:8082',
+        apiURL: 'https://method-service.yfu.alexmsenger.de:8080',
 
         getAllMethods: { url: '/api/methods', method: 'GET',  hasParameter: false},
         createMethod: { url: '/api/methods', method: 'POST',  hasParameter: false},
@@ -54,7 +55,9 @@ export const urlConstants = {
     },
     /* URLs for goal service */
     goals:{
-        apiURL: 'http://localhost:8081',
+        //apiURL: 'http://localhost:8081',
+        apiURL: 'https://seminar-service.yfu.alexmsenger.de:8080',
+
 
         getGoals: { url: '/api/seminars/goals', method: 'GET', hasParameter: false},
         createGoal: { url: '/api/seminars/goals', method: 'POST', hasParameter: false},
@@ -64,7 +67,7 @@ export const urlConstants = {
     },
     /* URLs for role service */
     roles:{
-        apiURL: 'http://localhost:8081',
+        apiURL: 'https://seminar-service.yfu.alexmsenger.de:8080',
         getRoles: { url: '/api/seminars/roles', method: 'GET', hasParameter: false},
         createRole: { url: '/api/seminars/roles', method: 'POST', hasParameter: false},
         deleteRole: { url: '/api/seminars/roles/', method: 'DELETE', hasParameter: true},
@@ -73,7 +76,7 @@ export const urlConstants = {
     },
     /* URLs for type service */
     types:{
-        apiURL: 'http://localhost:8081',
+        apiURL: 'https://seminar-service.yfu.alexmsenger.de:8080',
         getTypes: { url: '/api/seminars/types', method: 'GET', hasParameter: false},
         createType: { url: '/api/seminars/types', method: 'POST', hasParameter: false},
         deleteType: { url: '/api/seminars/types/', method: 'DELETE', hasParameter: true},

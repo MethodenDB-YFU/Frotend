@@ -5,7 +5,7 @@
   "main": "webpack.conf.js",
   "scripts": {
     "build": "lessc src/less/paper-layout.less dist/css/paper-layout.css && webpack --config webpack.prod.js --progress",
-    "start": "webpack-dev-server --open",
+    "start": "webpack-dev-server --open --config webpack.dev.js --hot",
     "test": "echo \"Error: no test specified\" && exit 1",
     "doc": "esdoc"
   },
