@@ -7,7 +7,7 @@ import store from '../../store';
 import { connect } from 'react-redux';
 import { history } from '../../helpers';
 import { userService } from '../../middleware';
-import Logo from '../../../images/logo/logo.js';
+import Logo from '../../../images/logo/Logo.js';
 import '../../../less/styles.less';
 
 const MenuItem = Menu.Item;

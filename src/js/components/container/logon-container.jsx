@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
 import { Form,  Icon, Input, Button, Row, Col, Card } from 'antd';
-import Yfu_logo from '../../../images/logo/yfu_logo';
+import Yfu_logo from '../../../images/logo/Yfu_logo';
 import { connect } from 'react-redux';
 
 //import { userActions } from '../../actions/userActions';
