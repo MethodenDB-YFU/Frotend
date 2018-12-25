@@ -24,7 +24,7 @@ function buildURL(service, parameter = null) {
     return url;
 }
 
-function buildHeader() {
+function buildHeader(sendUserId) {
     const state = store.getState();
     const user = state.user.user;
     console.log('buildHeader:user',state.user);
@@ -54,11 +54,17 @@ function buildHeader() {
         //'Access-Control-Allow-Origin': '*',
         //'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE',
         //'Access-Control-Allow-Headers': 'Content-Type, Accept, X-User-ID',
-        'Content-Type': 'application/json', 
+        'Content-Type': 'application/json',
         'Accept': 'application/json',
         //'Authorization' : 'Bearer'
-        'X-User-ID': 'ec7869c0-1853-4592-8835-0477953e781a'
+        //'X-User-ID': 'ec7869c0-1853-4592-8835-0477953e781a'
     };
+    if(sendUserId === true) {
+        if(userToken)
+            header = { ...header,
+                'X-User-ID': 'ec7869c0-1853-4592-8835-0477953e781a'
+            };
+    }
     if(USE_BEARER === 'true') {
         if(userToken)
             header = { ...header,
@@ -76,7 +82,7 @@ function buildHeader() {
 
 function buildFetchParams(service, parameter = null, data = {}) {
     const url = buildURL(service, parameter);
-    const header = buildHeader();
+    const header = buildHeader(service.sendUserId);
     const services = urlConstants[service.service];
     const ackService = services[service.name];
     let fetchParams = {};

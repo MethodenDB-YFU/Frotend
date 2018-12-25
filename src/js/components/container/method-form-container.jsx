@@ -20,7 +20,7 @@ const Step = Steps.Step;
 export class MethodForm extends Component {
     constructor(props) {
         super(props);
-        
+
         /**
          * @type {object}
          * @property {number} currentStep set step in formular
@@ -37,7 +37,7 @@ export class MethodForm extends Component {
                 methodTypes: []
             }
         };
-        
+
         this.nextStep = this.nextStep.bind(this);
         this.prevStep = this.prevStep.bind(this);
         this.handleMethodContent = this.handleMethodContent.bind(this);
@@ -108,35 +108,35 @@ export class MethodForm extends Component {
                 console.log(data);
             });
     }
-    
+
     /**
      * navigating one step forward in the method form
      */
     nextStep() {
         // e.preventDefault();
         const currentStep = this.state.currentStep + 1;
-        
+
         this.setState({currentStep: currentStep});
     }
-    
+
     /**
      * navigating one step back in the method form
      */
     prevStep() {
         // e.preventDefault();
         const currentStep = this.state.currentStep - 1;
-        
+
         this.setState({currentStep: currentStep});
     }
-    
+
     /**
      * handle the steps, when user submits the form
-     * @param {MouseEvent} e 
+     * @param {MouseEvent} e
      */
     handleSubmit(e) {
-        e.preventDefault();        
+        e.preventDefault();
         this.props.form.setFieldsValue({'methodDescription': document.getElementById('methodDescription').value});
-        
+
         this.props.form.validateFields((err, values) => {
             if (!err) {
                 console.log('Received values of form: ', values);
@@ -145,7 +145,7 @@ export class MethodForm extends Component {
             }
         });
     }
-    
+
     /**
      * render method
      * @return {ReactElement} markup
@@ -173,7 +173,7 @@ export class MethodForm extends Component {
             content: <MethodSummary status={this.state.method}/>,
             icon: 'eye'
         }];
-        
+
         return (
             <div>
                 <Row>
@@ -213,7 +213,7 @@ export class MethodForm extends Component {
                                     Zurück
                                     </Button>
                                 )
-                            }                   
+                            }
                         </div>
                     </Col>
                 </Row>
