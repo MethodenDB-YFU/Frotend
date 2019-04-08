@@ -1,26 +1,25 @@
 import React, { Component } from 'react';
-import { Form, Row, Col, Upload, Icon, message } from 'antd';
+import {Tabs} from 'antd';
+import { AttachmentEditor } from './attachment-editor';
+import {translations} from '../../translations';
+import {addAttribute, getAttribute, containsAttribute, updateAttribute} from '../../helpers';
+import v4 from 'uuid';
 
-const Dragger = Upload.Dragger;
-const FormItem = Form.Item;
+const TabPane = Tabs.TabPane;
 
-// TODO: remove dummy properties for real settings
-const draggerProps = {
-    name: 'file',
-    multiple: true,
-    action: '//jsonplaceholder.typicode.com/posts/',
-    onChange(info) {
-        const status = info.file.status;
-        if (status !== 'uploading') {
-            console.log(info.file, info.fileList);
-        }
-        if (status === 'done') {
-            message.success(`${info.file.name} file uploaded successfully.`);
-        } else if (status === 'error') {
-            message.error(`${info.file.name} file upload failed.`);
-        }
-    }
-};
+const newAttachment = [{
+    id: 'active',
+    title: translations.create_attachment,
+    content: {
+        blocks: [{
+            type: 'header',
+            data: {
+                text: 'Neuer Anhang',
+                level: 1
+            }
+        }]
+    },
+}];
 
 /**
  * form field to add attachments to the method like graphics or texts
@@ -31,10 +30,70 @@ export class MethodAttachmentField extends Component {
         super(props);
 
         this.state = {
-            attachments: []
+            attachments: [],
+            current: {},
         };
+
+        this.handleUpdate = this.handleUpdate.bind(this);
+        this.onTabPaneClick = this.onTabPaneClick.bind(this);
     }
 
+    /**
+     * if new attachment is clicked we need to handle
+     * a) creation of a new key
+     * b) insertion of new attachment into master list
+     * @param key
+     */
+    onTabPaneClick(key) {
+        if (key === 'new') {
+            let current = this.state.current;
+            current.id = v4();
+
+            let attachments = this.state.attachments;
+            attachments = containsAttribute(attachments, current)
+                ? updateAttribute(attachments, current)
+                : addAttribute(attachments, current);
+
+            this.setState({
+                attachments: attachments,
+                current: newAttachment[0]
+            });
+        } else {
+            const current = getAttribute(this.state.attachments, key);
+            this.setState({
+                current: current,
+            });
+        }
+    }
+
+    /**
+     * @param attachment
+     */
+    handleUpdate(attachment) {
+        console.log(this.state);
+        // let attachments = this.state.attachments;
+        // attachments = containsAttribute(attachments, attachment)
+        //     ? updateAttribute(attachments, attachment)
+        //     : addAttribute(attachments, attachment);
+
+        this.setState({
+            current: attachment
+        });
+    }
+
+    /**
+     * @todo modify for update, i.e. figure out if current should really be newAttachment all the time.
+     */
+    componentDidMount() {
+        this.setState({
+            attachments: this.props.status.attachments,
+            current: newAttachment[0],
+        });
+    }
+
+    /**
+     * before component unmounts we need to make sure, all attachments have a UUID as ID and are appended to master list
+     */
     componentWillUnmount() {
         this.props.status.attachments = this.state.attachments;
         this.props.handleForm(this.props.status);
@@ -49,17 +108,29 @@ export class MethodAttachmentField extends Component {
 
         return (
             <div className={this.props.className}>
-                <Row>
-                    <Col span={24}>
-                        <FormItem>
-                            <Dragger {...draggerProps}>
-                                <p className="ant-upload-drag-icon"><Icon type="inbox" /></p>
-                                <p className="ant-upload-text">Klick oder zieh eine Datei in diesen Bereich zum Hochladen</p>
-                                <p className="ant-upload-hint">Es können ein oder mehrere Dateien hochgeladen werden.</p>
-                            </Dragger>
-                        </FormItem>
-                    </Col>
-                </Row>
+                <Tabs
+                    defaultActiveKey={newAttachment[0].id}
+                    activeKey={this.state.current.id}
+                    tabPosition='left'
+                    onTabClick={this.onTabPaneClick.bind(this)}
+                >
+                    {
+                        this.state.attachments.map((att) => {
+                            if (att.id === this.state.current.id) { return false; };
+                            return (
+                                <TabPane tab={att.title} key={att.id}>
+                                    <AttachmentEditor data={att} handleUpdate={this.handleUpdate}/>
+                                </TabPane>
+                            );
+                        }
+
+                        )
+                    }
+                    <TabPane tab={this.state.current.title} key={newAttachment[0].id}>
+                        <AttachmentEditor data={newAttachment[0]} handleUpdate={this.handleUpdate}/>
+                    </TabPane>
+                    <TabPane tab={translations.create_attachment} key='new'/>
+                </Tabs>
             </div>
         );
     }
