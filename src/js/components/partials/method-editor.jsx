@@ -27,7 +27,7 @@ const content_placeholder = {
  * form field to add the important content of the method
  * @extends Component
  */
-export class MethodContentField extends Component {
+export class MethodEditor extends Component {
     constructor(props) {
         super(props);
         

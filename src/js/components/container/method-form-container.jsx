@@ -1,7 +1,7 @@
 import React, { Component } from 'react';
 import { Steps, Row, Col, Form, Button, Icon } from 'antd';
 import { MethodAttributeFields } from '../partials/method-attribute-fields';
-import { MethodContentField } from '../partials/method-content-field';
+import { MethodEditor } from '../partials/method-editor';
 import { MethodAttachmentField } from '../partials/method-attachment-field';
 import { MethodSummary } from '../partials/method-summary';
 import { urlHelper } from '../../helpers';
@@ -110,7 +110,7 @@ export class MethodForm extends Component {
         //@todo how to create documentation for this?
         const steps = [{
             title: translations.step_content,
-            content: <MethodContentField handleForm={this.handleUpdate} status={this.state.method}/>,
+            content: <MethodEditor handleForm={this.handleUpdate} status={this.state.method}/>,
             icon: 'form'
         }, {
             title: translations.step_attachments,
@@ -125,7 +125,7 @@ export class MethodForm extends Component {
             content: <MethodSummary status={this.state.method}/>,
             icon: 'eye'
         }];
-        
+
         return (
             <div>
                 <Row>
@@ -178,7 +178,7 @@ export class MethodForm extends Component {
                                     style={{ marginLeft: 8 }}
                                     onClick={() => this.prevStep()}>{translations.previous}
                                 </Button>
-                            }                   
+                            }
                         </div>
                     </Col>
                 </Row>
