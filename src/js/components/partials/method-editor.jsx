@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
 import { Form, Row, Col, Input } from 'antd';
-import { Editor } from '@tinymce/tinymce-react';
+import { Editor } from '@../tinymce-react';
 import { translations } from '../../translations';
 
 const FormItem = Form.Item;
@@ -23,7 +23,7 @@ const tinymce_config = {
  * form field to add the important content of the method
  * @extends Component
  */
-export class MethodContentField extends Component {
+export class MethodEditor extends Component {
     constructor(props) {
         super(props);
         

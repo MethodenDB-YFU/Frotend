@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Row, Col, Input, Table, Tag, Icon, Tooltip } from 'antd';
 import { urlHelper } from '../../helpers';
 import {urlConstants} from '../../constants';
-import { utils } from '../../helpers';
+import { filterByName } from '../../helpers';
 import { translations } from '../../translations';
 
 const Search = Input.Search;
@@ -72,7 +72,7 @@ export class OverviewContainer extends Component {
     }
 
     handleSearch(searchText) {
-        const filtered = utils.filterByName(searchText, this.state.methods);
+        const filtered = filterByName(searchText, this.state.methods);
         this.updateData(filtered);
     };
 

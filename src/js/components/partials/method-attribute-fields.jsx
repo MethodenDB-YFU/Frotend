@@ -2,13 +2,11 @@ import React, { Component } from 'react';
 import { Row, Col, Form, Select } from 'antd';
 import { urlHelper } from '../../helpers';
 import {urlConstants} from '../../constants';
-import { utils } from '../../helpers';
+import { sortByName, mapKeyToAttribute, addAttribute, delAttribute  } from '../../helpers';
 import { translations } from '../../translations';
 
 const FormItem = Form.Item;
 const Option = Select.Option;
-
-const { sortByName, mapKeyToAttribute, addAttribute, delAttribute } = utils;
 
 const buildOptions = (data) => {
     return data.map((item) => {

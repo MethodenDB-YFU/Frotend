@@ -1,7 +1,9 @@
 export const translations = {
     attachments: 'Anhänge',
+    attachment_title: 'Titel des Anhangs',
     category: 'Kategorie',
     create_method: 'Methode erstellen',
+    create_attachment: 'Neuer Anhang',
     explanation_placeholder: 'Hier könnte eine Erklärung stehen.',
     level: 'Level',
     method_level_select_placeholder: 'Methoden-Level auswählen...',
