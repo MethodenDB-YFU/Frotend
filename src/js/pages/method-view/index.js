@@ -49,12 +49,12 @@ export class MethodDetailContainer extends Component {
                 let method = {
                     key: data.id,    
                     name: data.title,
-                    content: {blocks: JSON.parse(data.content)},
+                    content: JSON.parse(data.content),
                     seminar: data.seminar_type.name,
                     typ: data.method_types[0].name,
                     level: data.method_levels[0].name,
                     attachments: data.attachments.map((attachment) => ({
-                        content: {blocks: JSON.parse(attachment.content)},
+                        content: JSON.parse(attachment.content),
                         title: attachment.title,
                         id: attachment.id,
                     }))
