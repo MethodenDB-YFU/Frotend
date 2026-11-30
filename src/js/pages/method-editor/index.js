@@ -1,5 +1,5 @@
 import React, { Component } from 'react';
-import { Button, Col, Form, Icon, Row, Steps } from 'antd';
+import { Button, Col, Form, Icon, Row, Steps, Divider } from 'antd';
 import { translations as t} from '../../translations';
 import { urlHelper } from '../../helpers';
 import { urlConstants } from '../../constants';
@@ -45,6 +45,7 @@ export class MethodEditor extends Component {
          */
         this.state = {
             currentStep: 0,
+            valid: false,
             method: {
                 attachments: [],
                 title: '',
@@ -60,12 +61,19 @@ export class MethodEditor extends Component {
         this.prevStep = this.prevStep.bind(this);
         this.handleUpdate = this.handleUpdate.bind(this);
         this.saveMethod = this.saveMethod.bind(this);
+        this.disableNavigation = this.disableNavigation.bind(this);
+    }
+
+    /**
+     *
+     * @param value boolean
+     */
+    disableNavigation(value) {
+        this.setState({valid: value});
     }
 
     handleUpdate(method) {
-        this.setState({
-            method: method,
-        });
+        this.setState({method});
     }
 
     saveMethod() {
@@ -88,6 +96,9 @@ export class MethodEditor extends Component {
             });
     }
 
+    /**
+     * @todo display error message when user tries to click disabled button
+     */
     nextStep() {
         const currentStep = this.state.currentStep + 1;
         this.setState({currentStep: currentStep});
@@ -99,21 +110,42 @@ export class MethodEditor extends Component {
     }
 
     render() {
+        console.log('state', this.state);
         const { currentStep } = this.state;
-
         const steps = [{
+            name: 'method',
             title: translations.step_content,
-            content: <ContentEditor handleForm={this.handleUpdate} method={this.state.method}/>,
+            content: <ContentEditor
+                handleForm={this.handleUpdate}
+                disableNav={this.disableNavigation}
+                method={this.state.method}
+                validity={this.state.valid}
+                name='method'
+            />,
             icon: 'form'
         }, {
+            name: 'attachments',
             title: translations.step_attachments,
-            content: <AttachmentEditor handleForm={this.handleUpdate} method={this.state.method}/>,
+            content: <AttachmentEditor
+                handleForm={this.handleUpdate}
+                disableNav={this.disableNavigation}
+                method={this.state.method}
+                validity={this.state.valid}
+                name='attachments'
+            />,
             icon: 'book'
         }, {
+            name: 'metadata',
             title: translations.step_metadata,
-            content: <MetadataEditor handleForm={this.handleUpdate} method={this.state.method}/>,
+            content: <MetadataEditor
+                handleForm={this.handleUpdate}
+                method={this.state.method}
+                valid={this.state.valid}
+                name='metadata'
+            />,
             icon: 'tags'
         }, {
+            name: 'summary',
             title: translations.step_summary,
             content: <SummaryView method={this.state.method}/>,
             icon: 'eye'
@@ -142,6 +174,11 @@ export class MethodEditor extends Component {
                 </Row>
                 <Row>
                     <Col span={24}>
+                        <Divider />
+                    </Col>
+                </Row>
+                <Row>
+                    <Col span={24}>
                         <Form layout="vertical">
                             <div className={`steps-content steps-content-${currentStep+1}`}>{steps[currentStep].content}</div>
                         </Form>
@@ -155,6 +192,7 @@ export class MethodEditor extends Component {
                                 && <Button
                                     style={{ float: 'right' }}
                                     type="primary"
+                                    disabled={this.state.valid}
                                     onClick={() => this.nextStep()}>{translations.next}
                                 </Button>
                             }

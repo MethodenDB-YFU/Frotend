@@ -1,7 +1,6 @@
 import React, { Component } from 'react';
 import { Row, Col } from 'antd';
 import { TitleContentEditor } from '../shared/title-content-editor';
-import { translations } from '../../../translations';
 
 /**
  * form field to add the important content of the method
@@ -13,25 +12,24 @@ export class ContentEditor extends Component {
 
         this.state = {
             title: this.props.method.title,
-            content: this.props.method.content
+            content: this.props.method.content,
         };
 
         this.handleUpdate = this.handleUpdate.bind(this);
     }
 
     handleUpdate(data) {
-        this.setState({
-            title: data.title,
-            content: data.content
-        });
+        const { title, content, valid } = data;
+        this.setState({ title, content, valid });
+
+        let { method } = this.props;
+        method.title = title;
+        method.content = content;
+        this.props.handleForm(method);
+
+        this.props.disableNav(!valid);
     }
 
-    componentWillUnmount() {
-        let method = this.props.method;
-        method.title = this.state.title;
-        method.content = this.state.content;
-        this.props.handleForm(method);
-    }
 
     /**
      * render method
@@ -39,13 +37,11 @@ export class ContentEditor extends Component {
      * @private
      */
     render() {
-
         return (
             <div className={this.props.className}>
                 <Row>
                     <Col span={24}>
                         <TitleContentEditor
-                            placeholderTitle={translations.method_title}
                             handleUpdate={this.handleUpdate}
                             title={this.state.title}
                             content={this.state.content}
